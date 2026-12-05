@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ألحان كنيستي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--tx:#2b2118;--mut:#7a6a58;--pr:#8b1e2d;--gold:#c9a24b;--ok:#2e7d32;--no:#c62828;--bd:#e6dccb}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1713;--card:#2a231d;--tx:#f3ead9;--mut:#b5a68f;--pr:#d9606f;--bd:#443a2f}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--pr);color:#fff;padding:16px 12px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:14px;opacity:.9}
+main{max-width:720px;margin:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.notice{background:var(--gold);color:#2b2118;border-radius:12px;padding:12px;margin-bottom:10px;font-weight:700;white-space:pre-wrap}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;padding:11px;border:1px solid var(--pr);background:var(--card);color:var(--pr);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--pr);color:#fff}
+h2{margin:18px 0 8px;font-size:17px;color:var(--pr)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.nm{font-weight:700;flex:1;min-width:90px;cursor:pointer}
+.cnt{font-size:13px;text-align:center;line-height:1.3}
+.cnt b{display:block;font-size:18px}
+.p{color:var(--ok)}.a{color:var(--no)}
+input,textarea,select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%}
+button.b{font:inherit;padding:9px 14px;border-radius:8px;border:0;background:var(--pr);color:#fff;cursor:pointer}
+button.g{background:var(--bd);color:var(--tx)}
+button.s{padding:5px 10px;font-size:13px}
+.tog{display:flex;gap:4px}
+.tog button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 10px;border-radius:8px;font:inherit;cursor:pointer}
+.tog .P.on{background:var(--ok);color:#fff}.tog .A.on{background:var(--no);color:#fff}
+img.h{max-width:100%;border-radius:10px;margin:8px 0;display:block}
+audio{width:100%;margin-top:4px}
+.mut{color:var(--mut);font-size:14px}
+.det{width:100%;font-size:13px;padding-top:6px;border-top:1px dashed var(--bd)}
+.det span{display:inline-block;margin:2px 4px;padding:2px 8px;border-radius:99px;background:var(--bg)}
+.adm{border:2px dashed var(--gold);background:transparent}
+footer{max-width:720px;margin:20px auto;padding:12px;text-align:center}
+footer .row{justify-content:center}footer input{max-width:200px}
+.warn{background:#fff3cd;color:#664d03;padding:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>✝ ألحان كنيستي</h1>
+  <p>كنيسة العذراء والشهيد أبو سيفين وأبسخيرون القليني</p>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBhGsBIFzm-aoSNycttr1djw-c5QuwBNwg",
+  authDomain: "mariam-b85f5.firebaseapp.com",
+  databaseURL: "https://mariam-b85f5-default-rtdb.firebaseio.com/",
+  projectId: "mariam-b85f5",
+  storageBucket: "mariam-b85f5.firebasestorage.app",
+  messagingSenderId: "199175505566",
+  appId: "1:199175505566:web:29aa95ae9e6397fe701d8f"
+};
+const ADMIN_PIN = "777jesus"; // كلمة سر الخادم
+firebase.initializeApp(firebaseConfig);
+const root = firebase.database().ref("church_alhan");
+
+let S = {admin: localStorage.getItem("alhan_ok") === "1", students: [], att: {}, hymns: {}, notice: "", audio: {}, show: {}, me: JSON.parse(localStorage.getItem("alhan_me") || "{}"),
+  date: new Date().toISOString().slice(0, 10), open: {}};
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const busy = () => { const e = document.activeElement; return e && e.closest("#app") && /INPUT|TEXTAREA/.test(e.tagName) };
+let pending = false;
+function safeRender() { if (busy()) { pending = true; return } render() }
+document.addEventListener("focusout", () => setTimeout(() => { if (pending && !busy()) { pending = false; render() } }, 300));
+
+function render() {
+  const today = S.att[S.date] || {};
+  let h = "";
+  if (S.admin) h += `<div class="card adm"><b>📢 تعليق يظهر فوق للكل</b>
+    <textarea id="nt" rows="2" placeholder="اكتب تعليق...">${esc(S.notice)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="b" onclick="saveNotice()">نشر</button><button class="b g" onclick="root.child('notice').remove()">مسح</button></div></div>`;
+  else if (S.notice) h += `<div class="notice">📢 ${esc(S.notice)}</div>`;
+
+  h += `<h2>👥 المخدومين (إعدادي وثانوي)</h2>`;
+  if (S.admin) h += `<div class="card adm"><div class="row"><span>📅 تسجيل غياب يوم:</span><input type="date" value="${S.date}" style="width:auto" onchange="S.date=this.value;render()"></div>
+    <div class="row" style="margin-top:8px"><input id="sn" placeholder="اسم مخدوم جديد" style="flex:1"><input id="sph" type="tel" placeholder="رقم التليفون" style="flex:1"><input id="sad" placeholder="العنوان" style="flex:1"><input id="scf" placeholder="أب الاعتراف" style="flex:1"><input id="spin" type="password" inputmode="numeric" placeholder="رقم سري للمخدوم (اختياري)" style="flex:1"><input id="sp" type="file" accept="image/*" style="flex:1"><button class="b" onclick="addS()">إضافة</button></div></div>`;
+  if (!S.admin) h += `<div class="card"><b>➕ ضيف اسمك</b><div class="row" style="margin-top:8px"><input id="sn" placeholder="اسمك" style="flex:1"><input id="sph" type="tel" placeholder="رقم تليفونك" style="flex:1"><input id="sad" placeholder="عنوانك" style="flex:1"><input id="scf" placeholder="أب اعترافك" style="flex:1"><input id="spin" type="password" inputmode="numeric" placeholder="رقم سري ليك (اختياري)" style="flex:1"><input id="sp" type="file" accept="image/*" style="flex:1"><button class="b" onclick="addS()">إضافة</button></div><div class="mut" style="margin-top:6px">الصورة اختيارية. رقم تليفونك وعنوانك وأب اعترافك بيظهروا للخادم فقط، والرقم السري اختياري: بيخليك تدخل وتعدّل بياناتك بنفسك في أي وقت. والحضور والغياب بيسجّله الخادم.</div></div>`;
+  h += S.students.map(s => {
+    let p = 0, a = 0, days = [];
+    Object.keys(S.att).forEach(d => { const v = S.att[d][s.id]; if (v === true || v === false) { v ? p++ : a++; days.push([d, v]) } });
+    days.sort((x, y) => y[0].localeCompare(x[0]));
+    const inner = s.photo ? `<img class="av" src="${s.photo}">` : `<div class="av">👤</div>`;
+    const locked = s.locked !== false, mine = isMine(s), canEdit = S.admin || !locked || !s.photo || mine;
+    const img = !canEdit ? inner : `<label style="position:relative;cursor:pointer;flex:none">${inner}<span style="position:absolute;bottom:-2px;left:-2px;background:var(--pr);border-radius:50%;width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center">📷</span><input type="file" accept="image/*" hidden onchange="setPhoto('${s.id}',this.files[0])"></label>`;
+    return `<div class="card"><div class="row">${img}
+      <div class="nm" onclick="S.open['${s.id}']=!S.open['${s.id}'];render()">${esc(s.name)}${locked ? " 🔒" : ""}</div>
+      <div class="cnt a"><b>${a}</b>غياب</div><div class="cnt p"><b>${p}</b>حضور</div></div>
+      ${!S.admin && (!locked || mine) ? `<div class="row" style="margin-top:8px"><button class="b g s" onclick="renameS('${s.id}')">✏️ عدّل اسمي</button>${mine ? `<button class="b g s" onclick="S.open['p_${s.id}']=!S.open['p_${s.id}'];render()">📞 بياناتي</button>` : ""}<button class="b g s" onclick="setPin('${s.id}')">🔑 رقمي السري</button>${mine ? `<button class="b g s" onclick="exitMine('${s.id}')">🚪 خروج</button>` : ""}<span class="mut">اضغط على الصورة لتغييرها</span></div>` : ""}
+      ${!S.admin && locked && !mine && s.pin ? `<div style="margin-top:8px"><button class="b g s" onclick="enterPin('${s.id}')">🔑 أنا صاحب الاسم</button></div>` : ""}
+      ${S.admin ? `<div class="row" style="margin-top:8px"><button class="b g s" onclick="toggleLock('${s.id}',${locked})">${locked ? "🔓 فك الحماية" : "🔒 قفل"}</button><div class="tog">
+        <button class="P ${today[s.id] === true ? "on" : ""}" onclick="mark('${s.id}',true)">حاضر</button>
+        <button class="A ${today[s.id] === false ? "on" : ""}" onclick="mark('${s.id}',false)">غائب</button></div>
+        <button class="b g s" onclick="renameS('${s.id}')">✏️ اسم</button>
+        <button class="b g s" onclick="noteS('${s.id}')">📝 ملحوظة</button>
+        <button class="b g s" onclick="S.open['p_${s.id}']=!S.open['p_${s.id}'];render()">📞 البيانات</button>
+        <label class="b g s" style="cursor:pointer">📷 صورة<input type="file" accept="image/*" hidden onchange="setPhoto('${s.id}',this.files[0])"></label>
+        <button class="b g s" onclick="delS('${s.id}')">🗑</button></div>` : ""}
+      ${(S.admin || mine) && S.open['p_' + s.id] ? `<div class="det">📞 ${s.phone ? `<a href="tel:${esc(s.phone)}" style="color:var(--pr);font-weight:700">${esc(s.phone)}</a>` : "لا يوجد رقم"} <button class="b g s" onclick="phoneS('${s.id}')">تعديل</button><br>🏠 ${s.address ? esc(s.address) : "لا يوجد عنوان"} <button class="b g s" onclick="addressS('${s.id}')">تعديل</button><br>⛪ أب الاعتراف: ${s.confessor ? esc(s.confessor) : "غير محدد"} <button class="b g s" onclick="confS('${s.id}')">تعديل</button>${S.admin && s.pin ? `<br>🔑 فيه رقم سري <button class="b g s" onclick="clearPin('${s.id}')">مسح</button>` : ""}</div>` : ""}
+      ${S.admin && s.note ? `<div class="mut" style="margin-top:6px;white-space:pre-wrap">📝 ${esc(s.note)}</div>` : ""}
+      ${S.open[s.id] ? `<div class="det">${days.map(d => `<span class="${d[1] ? "p" : "a"}">${d[0]} ${d[1] ? "✔" : "✘"}</span>`).join("") || "لا يوجد تسجيل بعد"}</div>` : ""}
+    </div>`}).join("") || '<div class="card mut">لا يوجد أسماء بعد</div>';
+
+  h += slot("done", "✅ اللحن اللي أخدناه") + slot("next", "⏭ اللحن اللي هنخده");
+  $("#app").innerHTML = h;
+  foot();
+}
+function slot(kind, label) {
+  const d = S.hymns[kind] || {};
+  let h = `<h2>${label}</h2><div class="card">`;
+  h += `<div class="row">` + (d.title ? `<b style="flex:1">${esc(d.title)}</b>` : `<span class="mut" style="flex:1">لم يتم التحديد</span>`);
+  if (d.imageUrl) h += `<button class="b s ${S.show[kind + "_img"] ? "" : "g"}" onclick="S.show['${kind}_img']=!S.show['${kind}_img'];render()">🖼 صورة ✔</button>`;
+  if (d.hasAudio) h += `<button class="b s ${S.show[kind + "_aud"] ? "" : "g"}" onclick="toggleAud('${kind}')">🎵 تسجيل ✔</button>`;
+  h += `</div>`;
+  if (d.note) h += `<div class="mut" style="white-space:pre-wrap;margin-top:6px">📝 ${esc(d.note)}</div>`;
+  if (d.imageUrl && S.show[kind + "_img"]) h += `<img class="h" src="${d.imageUrl}">`;
+  if (d.hasAudio && S.show[kind + "_aud"] && S.audio[kind]) h += `<audio controls autoplay src="${S.audio[kind]}"></audio>`;
+  if (S.admin) h += `<div class="adm card" style="margin:10px 0 0"><input id="t_${kind}" placeholder="اسم اللحن" value="${esc(d.title || "")}">
+    <textarea id="n_${kind}" rows="2" placeholder="ملحوظة (اختياري)" style="margin-top:6px">${esc(d.note || "")}</textarea>
+    <p class="mut">صورة</p><input type="file" id="i_${kind}" accept="image/*"><p class="mut">تسجيل صوتي</p><input type="file" id="a_${kind}" accept="audio/*">
+    <div class="row" style="margin-top:8px"><button class="b" id="b_${kind}" onclick="saveH('${kind}')">حفظ</button>
+    ${kind == "next" && d.title ? `<button class="b g" onclick="promote()">⬆ نقله لـ "اللي أخدناه"</button>` : ""}
+    ${d.imageUrl ? `<button class="b g" onclick="delImg('${kind}')">🗑 الصورة</button>` : ""}
+    ${d.hasAudio ? `<button class="b g" onclick="delAud('${kind}')">🗑 التسجيل</button>` : ""}
+    ${d.title ? `<button class="b g" onclick="delH('${kind}')">مسح اللحن</button>` : ""}</div></div>`;
+  return h + `</div>`;
+}
+function foot() {
+  $("#foot").innerHTML = S.admin
+    ? `<span class="mut">✅ وضع التعديل مفعّل</span> <button class="b g s" onclick="logout()">خروج</button>`
+    : `<div class="row"><input id="pw" type="password" placeholder="كلمة السر" onkeydown="if(event.key=='Enter')login()"><button class="b s" onclick="login()">دخول</button></div>`;
+}
+
+function login() {
+  if ($("#pw").value === ADMIN_PIN) { S.admin = true; localStorage.setItem("alhan_ok", "1"); render() }
+  else alert("كلمة السر غلط");
+}
+function logout() { S.admin = false; localStorage.removeItem("alhan_ok"); render() }
+const saveNotice = () => root.child("notice").set($("#nt").value.trim());
+function shrink(f, max) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => {
+      const c = document.createElement("canvas"), k = Math.min(1, max / Math.max(im.width, im.height));
+      c.width = im.width * k; c.height = im.height * k;
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .75)) };
+      im.src = r.result };
+    r.readAsDataURL(f);
+  });
+}
+async function addS() {
+  const n = $("#sn").value.trim(); if (!n) return alert("اكتب الاسم");
+  if (S.students.some(x => x.name == n) && !confirm("الاسم ده موجود بالفعل. تضيفه تاني؟")) return;
+  const f = $("#sp").files[0], pin = $("#spin").value.trim();
+  const ref = root.child("students").push();
+  if (pin) { S.me[ref.key] = pin; saveMe(); }
+  await ref.set({name: n, photo: f ? await shrink(f, 200) : "", phone: $("#sph").value.trim(), address: $("#sad").value.trim(), confessor: $("#scf").value.trim(), pin: pin, locked: true, ts: Date.now()});
+  $("#sn").value = ""; $("#sp").value = ""; $("#sph").value = ""; $("#sad").value = ""; $("#scf").value = ""; $("#spin").value = "";
+  if (!S.admin) alert("تمت إضافة اسمك ✔ وبقى محمي، لو عايز تعدّل اطلب من الخادم يفك الحماية");
+}
+function isMine(s) { return !S.admin && !!s.pin && S.me[s.id] === s.pin }
+function saveMe() { localStorage.setItem("alhan_me", JSON.stringify(S.me)) }
+function enterPin(id) {
+  const s = S.students.find(x => x.id == id);
+  const p = prompt("اكتب رقمك السري:");
+  if (p === null) return;
+  if (p.trim() === s.pin) { S.me[id] = s.pin; saveMe(); render() } else alert("الرقم السري غلط");
+}
+function setPin(id) {
+  const s = S.students.find(x => x.id == id);
+  if (!S.admin && s.locked !== false && !isMine(s)) return;
+  const p = prompt("اكتب رقم سري ليك (بتستخدمه تدخل وتعدّل بياناتك):", "");
+  if (!p || !p.trim()) return;
+  root.child("students/" + id + "/pin").set(p.trim());
+  if (!S.admin) { S.me[id] = p.trim(); saveMe(); }
+}
+function exitMine(id) { delete S.me[id]; saveMe(); render() }
+function clearPin(id) { if (confirm("مسح الرقم السري؟")) root.child("students/" + id + "/pin").remove() }
+function toggleLock(id, locked) { root.child("students/" + id + "/locked").set(!locked) }
+function renameS(id) {
+  const s = S.students.find(x => x.id == id);
+  if (!S.admin && s.locked !== false && !isMine(s)) return alert("الاسم محمي، اطلب من الخادم يفك الحماية");
+  const n = prompt("الاسم:", s.name);
+  if (n && n.trim()) {
+    root.child("students/" + id + "/name").set(n.trim());
+    if (!S.admin && !isMine(s)) root.child("students/" + id + "/locked").set(true);
+  }
+}
+async function setPhoto(id, f) {
+  const s = S.students.find(x => x.id == id);
+  if (!f || !s) return;
+  if (!S.admin && s.locked !== false && s.photo && !isMine(s)) return alert("الصورة محمية، اطلب من الخادم يفك الحماية");
+  await root.child("students/" + id + "/photo").set(await shrink(f, 200));
+  if (!S.admin && !isMine(s)) root.child("students/" + id + "/locked").set(true);
+}
+function confS(id) {
+  const s = S.students.find(x => x.id == id);
+  if (!S.admin && !isMine(s)) return;
+  const n = prompt("أب اعتراف " + s.name + ":", s.confessor || "");
+  if (n === null) return;
+  n.trim() ? root.child("students/" + id + "/confessor").set(n.trim()) : root.child("students/" + id + "/confessor").remove();
+}
+function addressS(id) {
+  const s = S.students.find(x => x.id == id);
+  if (!S.admin && !isMine(s)) return;
+  const n = prompt("عنوان " + s.name + ":", s.address || "");
+  if (n === null) return;
+  n.trim() ? root.child("students/" + id + "/address").set(n.trim()) : root.child("students/" + id + "/address").remove();
+}
+function phoneS(id) {
+  const s = S.students.find(x => x.id == id);
+  if (!S.admin && !isMine(s)) return;
+  const n = prompt("رقم تليفون " + s.name + ":", s.phone || "");
+  if (n === null) return;
+  n.trim() ? root.child("students/" + id + "/phone").set(n.trim()) : root.child("students/" + id + "/phone").remove();
+}
+function noteS(id) {
+  const s = S.students.find(x => x.id == id);
+  const n = prompt("ملحوظة عن " + s.name + " (تظهر للخادم فقط، اتركها فاضية للمسح):", s.note || "");
+  if (n === null) return;
+  n.trim() ? root.child("students/" + id + "/note").set(n.trim()) : root.child("students/" + id + "/note").remove();
+}
+async function setPhoto(id, f) { if (f) root.child("students/" + id + "/photo").set(await shrink(f, 200)) }
+function delS(id) {
+  if (!confirm("حذف المخدوم؟")) return;
+  root.child("students/" + id).remove();
+  Object.keys(S.att).forEach(d => root.child("att/" + d + "/" + id).remove());
+}
+function mark(id, v) {
+  const cur = (S.att[S.date] || {})[id], ref = root.child("att/" + S.date + "/" + id);
+  cur === v ? ref.remove() : ref.set(v);
+}
+async function saveH(kind) {
+  const old = S.hymns[kind] || {};
+  const b = $("#b_" + kind); b.disabled = true; b.textContent = "جاري الرفع...";
+  const data = {title: $("#t_" + kind).value.trim(), imageUrl: old.imageUrl || "", hasAudio: !!old.hasAudio, note: $("#n_" + kind).value.trim()};
+  try {
+    const i = $("#i_" + kind).files[0], a = $("#a_" + kind).files[0];
+    if (i) data.imageUrl = await shrink(i, 900);
+    if (a) {
+      if (a.size > 6 * 1024 * 1024) throw new Error("حجم الصوت أكبر من 6 ميجا، صغّره أو قصّه");
+      const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(a) });
+      await root.child("audio/" + kind).set(url);
+      data.hasAudio = true; delete S.audio[kind];
+    }
+  } catch (e) { alert("تعذر رفع الصوت: " + e.message + "\nتم حفظ باقي البيانات") }
+  await root.child("hymns/" + kind).set(data);
+  b.disabled = false; b.textContent = "حفظ";
+}
+async function toggleAud(kind) {
+  const k = kind + "_aud";
+  if (S.show[k]) { S.show[k] = false; return render() }
+  if (!S.audio[kind]) {
+    const v = (await root.child("audio/" + kind).once("value")).val();
+    if (!v) return alert("التسجيل غير موجود");
+    S.audio[kind] = v;
+  }
+  S.show[k] = true; render();
+}
+function delImg(k) {
+  if (!confirm("حذف الصورة؟")) return;
+  S.show[k + "_img"] = false; root.child("hymns/" + k + "/imageUrl").remove();
+}
+function delAud(k) {
+  if (!confirm("حذف التسجيل؟")) return;
+  S.show[k + "_aud"] = false; delete S.audio[k];
+  root.child("audio/" + k).remove(); root.child("hymns/" + k + "/hasAudio").remove();
+}
+async function promote() {
+  const au = (await root.child("audio/next").once("value")).val();
+  if (au) await root.child("audio/done").set(au); else await root.child("audio/done").remove();
+  await root.child("audio/next").remove(); S.audio = {};
+  await root.child("hymns/done").set(S.hymns.next);
+  await root.child("hymns/next").remove();
+}
+const delH = k => confirm("مسح اللحن؟") && (delete S.audio[k], root.child("audio/" + k).remove(), root.child("hymns/" + k).remove());
+
+root.child("students").on("value", s => { const v = s.val() || {}; S.students = Object.entries(v).map(([id, x]) => ({id, ...x})).sort((a, b) => (a.ts || 0) - (b.ts || 0)); safeRender() });
+root.child("att").on("value", s => { S.att = s.val() || {}; safeRender() });
+root.child("hymns").on("value", s => { S.hymns = s.val() || {}; safeRender() });
+root.child("notice").on("value", s => { S.notice = s.val() || ""; safeRender() });
+render();
+</script>
+</body>
+</html>
