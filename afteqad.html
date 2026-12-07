@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افتقاد اجتماع الأحد</title>
+<link rel="manifest" href="manifest-afteqad.json">
+<meta name="theme-color" content="#1b2a6b">
+<link rel="icon" href="icon-afteqad-192.png">
+<link rel="apple-touch-icon" href="icon-afteqad-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الافتقاد">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--tx:#1b2243;--mut:#69708f;--ink:#1b2a6b;--gold:#e0a82e;--ok:#17996a;--no:#d6455d;--bd:#dde2f0;--m:#2f5bd3;--f:#b3367c;--soft:#f5f7fd}
+@media(prefers-color-scheme:dark){:root{--bg:#10142a;--card:#1a2040;--tx:#eef0fb;--mut:#a4abcc;--ink:#0b0f26;--bd:#2c3560;--m:#7b9bff;--f:#ff86c4;--soft:#222a52}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:18px 16px;display:flex;gap:12px;align-items:center;border-bottom:4px solid var(--gold)}
+header .x{font-size:34px;color:var(--gold);line-height:1}
+header h1{margin:0;font-size:21px;font-weight:800}
+header p{margin:0;font-size:13px;opacity:.75}
+main{max-width:640px;margin:auto;padding:14px 12px 40px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(27,34,67,.08)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:13px}
+input,textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--soft);color:var(--tx);width:100%}
+input:focus{border-color:var(--g,var(--m));outline:none}
+button{font:inherit;cursor:pointer;border:0}
+.btn{padding:9px 16px;border-radius:10px;background:var(--g,var(--m));color:#fff;font-weight:600}
+.btn.g{background:var(--soft);color:var(--tx);border:1.5px solid var(--bd)}
+.btn.on{background:var(--no);color:#fff;border-color:var(--no)}
+.btn.s{padding:6px 12px;font-size:13px}
+a.l{display:inline-block;padding:6px 12px;border-radius:10px;background:var(--soft);color:var(--tx);text-decoration:none;font-size:13px;font-weight:600;border:1.5px solid var(--bd)}
+.date{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.date b{flex:1;text-align:center;font-size:17px;font-weight:800}
+.date button{padding:8px 10px;border-radius:10px;background:var(--card);color:var(--tx);font-size:13px;font-weight:600;box-shadow:0 1px 3px rgba(27,34,67,.08)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{background:var(--card);border-radius:14px;padding:10px 4px;text-align:center;border-top:4px solid var(--c)}
+.tile b{display:block;font-size:24px;font-weight:800;color:var(--c);line-height:1.2}
+.tile span{font-size:12px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg button{padding:12px;border-radius:14px;font-weight:800;font-size:16px;background:var(--card);color:var(--c);border:2px solid var(--c)}
+.seg button.on{background:var(--c);color:#fff}
+.m{--g:var(--m);--c:var(--m)}.f{--g:var(--f);--c:var(--f)}
+.need{border-right:6px solid var(--no)}
+.need h3{margin:0 0 4px;color:var(--no);font-size:16px}
+.person{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd);flex-wrap:wrap}
+.av{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.who{flex:1;min-width:110px;cursor:pointer}
+.who b{display:block}
+.pa{display:flex;gap:6px}
+.pa button{width:62px;padding:10px 0;border-radius:10px;background:var(--soft);color:var(--tx);font-weight:700;border:1.5px solid var(--bd)}
+.pa .P.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.pa button.V,.pa button.N{width:auto;flex:1;padding:10px 6px}
+.pa .V.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.pa .N.on{background:var(--no);border-color:var(--no);color:#fff}
+.tile.on{outline:2px solid var(--gold)}
+.lg{font-weight:800;margin-left:12px}.lg.ok{color:var(--ok)}.lg.no{color:var(--no)}
+.pa .A.on{background:var(--no);border-color:var(--no);color:#fff}
+.sub{width:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-right:52px}
+.ph{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.vis{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--tx);border:1.5px dashed var(--mut);font-size:13px;font-weight:700}
+.vis.done{background:var(--ok);border:1.5px solid var(--ok);color:#fff}
+.dots{display:flex;gap:4px;margin-top:4px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--bd)}
+.dot.p{background:var(--ok)}.dot.a{background:var(--no)}
+.hist{display:flex;flex-wrap:wrap;gap:4px}
+.hist span{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.hist .hp{background:var(--ok)}.hist .ha{background:var(--no)}
+.rep{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:12px;font-size:15px;line-height:1.9;margin:10px 0}
+#net{background:var(--no);color:#fff;text-align:center;padding:7px;font-weight:700;font-size:14px;position:sticky;top:0;z-index:5}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:99px;font-weight:700;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.3);border:1px solid var(--gold)}
+.by{display:inline-block;padding:1px 9px;border-radius:99px;color:#fff;font-size:11px;font-weight:700;margin-right:4px}
+.vis.warn{border-color:var(--gold);color:var(--tx)}
+.rw{border-top:1px solid var(--bd)}
+.rl{display:flex;align-items:center;gap:4px;min-height:48px}
+.dotb{width:40px;height:44px;background:none;display:flex;align-items:center;justify-content:center;flex:none}
+.dt{width:20px;height:20px;border-radius:50%;background:var(--bd);display:inline-block}
+.dt.p{background:var(--ok)}.dt.a{background:var(--no)}
+.rl .nm{flex:1;cursor:pointer;font-weight:700;padding:10px 0}
+.vp{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.vp.ok{background:var(--ok)}.vp.no{background:var(--no)}
+.chev{color:var(--mut);padding:10px 8px;cursor:pointer}
+.lamp{width:32px;height:32px;white-space:nowrap;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px;color:var(--mut)}
+.lamp.p,.lamp.a{color:#fff}
+.callb{width:42px;height:38px;border-radius:12px;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;flex:none;margin-right:2px}
+.callb.off{background:var(--bd);opacity:.5}
+.hd{display:flex;gap:4px;align-items:center;font-size:12px;font-weight:800;color:var(--mut);border-bottom:2px solid var(--bd);padding-bottom:4px}
+.hd .hn{flex:1}.hd .hc{width:40px;text-align:center}.hd .hp2{width:44px}
+.notice{border-right:6px solid var(--gold)}
+.notice h3{margin:0 0 6px;font-size:16px;color:var(--gold)}
+.nrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--bd)}
+.nt{white-space:pre-wrap;font-weight:600}
+.legend{font-size:13px;color:var(--mut);line-height:2;margin:2px 0 6px}
+.legend .dt{width:12px;height:12px;vertical-align:middle;margin:0 2px 0 4px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--no);color:#fff;margin-right:4px}
+.det{width:100%;display:grid;gap:8px;background:var(--soft);border-radius:12px;padding:10px}
+.frm{display:grid;gap:8px;margin-top:10px}
+.err{background:#fde7ea;color:#8a1c2b;padding:10px;border-radius:10px}
+.empty{text-align:center;padding:22px 8px;color:var(--mut)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="x">✝</div><div><h1>افتقاد اجتماع الأحد</h1><p>خدمة الكبار · للخدام فقط · متشاركش اللينك</p></div></header>
+<div id="net" hidden>مفيش نت · اللي بتسجله هيتحفظ أول ما النت يرجع</div>
+<main id="app"></main>
+<div id="toast" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyBhGsBIFzm-aoSNycttr1djw-c5QuwBNwg",
+  authDomain:"mariam-b85f5.firebaseapp.com",
+  databaseURL:"https://mariam-b85f5-default-rtdb.firebaseio.com/",
+  projectId:"mariam-b85f5",
+  appId:"1:199175505566:web:29aa95ae9e6397fe701d8f"
+});
+const root=firebase.database().ref("sunday_adults");
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmt=d=>{if(!d)return"";const[y,m,x]=d.split("-").map(Number);return x+"/"+m};
+function lastSunday(){const d=new Date();d.setDate(d.getDate()-d.getDay());return ymd(d)}
+const S={grp:"m",date:lastSunday(),people:{},att:{},open:{},add:false,error:"",loaded:false,rep:false,bulk:false,servants:{},notices:{},me:(()=>{try{return localStorage.getItem('sv')||''}catch(e){return''}})()};
+let pending=false;
+const busy=()=>{const e=document.activeElement;return e&&e.closest("#app")&&/INPUT|TEXTAREA/.test(e.tagName)};
+function safeRender(){if(busy()){pending=true;return}render()}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pending&&!busy()){pending=false;render()}},300));
+
+const digits=p=>String(p||"").replace(/\D/g,"");
+const waNum=p=>{let d=digits(p);if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="20"+d.slice(1);return d};
+const contact=p=>p?`<a class="l" href="tel:${digits(p)}">📞 اتصال</a> <a class="l" href="https://wa.me/${waNum(p)}" target="_blank" rel="noopener">💬 واتساب</a>`:`<span class="mut">مفيش رقم</span>`;
+let pend=0,tt;
+function toast(t,ms){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tt);if(ms)tt=setTimeout(()=>e.hidden=true,ms)}
+function sv(p){pend++;toast("⏳ بيتحفظ…",0);Promise.resolve(p).then(()=>{pend--;if(!pend)toast("✔ اتحفظ",1400)},()=>{pend--;toast("❌ ما اتحفظش · جرّب تاني",3500)});return p}
+const ad=t=>String(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const upd=(path,v)=>sv(root.child(path).set(v));
+const peopleOf=g=>Object.entries(S.people).filter(([,x])=>x.group===g).sort((a,b)=>a[1].name.localeCompare(b[1].name,"ar"));
+const sessions=()=>Object.keys(S.att).filter(d=>Object.keys(S.att[d]||{}).length).sort().reverse();
+function stats(id){
+  let p=0,a=0,streak=0,run=true;
+  sessions().forEach(d=>{const v=(S.att[d]||{})[id];
+    if(v===true){p++;run=false}else{a++;if(run)streak++}});
+  return{p,a,streak};
+}
+const VT={visit:"✔ افتقدته",call:"📞 اتصلت",noanswer:"📵 ما ردش",none:"✘ ما افتقدتوش"};
+function vlog(x){const a=Object.entries(x.visits||{}).map(([k,v])=>({k,...v}));if(x.lastVisit)a.push({k:"legacy",d:x.lastVisit,type:"visit",note:x.visitNote||""});return a.sort((p,q)=>q.d.localeCompare(p.d)||q.k.localeCompare(p.k))}
+function addNotice(){
+  if(!meOk()){toast("اختار اسمك الأول (فوق)",2500);window.scrollTo(0,0);return}
+  const e=$("#nt"),t=(e.value||"").trim();if(!t)return;
+  sv(root.child("notices").push({t,by:S.me,d:ymd(new Date()),ts:Date.now()}));e.value="";
+}
+function delNotice(k){if(confirm("تمسح الملحوظة دي؟"))sv(root.child("notices/"+k).remove())}
+function noticesHtml(){
+  const a=Object.entries(S.notices).sort((p,q)=>(q[1].ts||0)-(p[1].ts||0));
+  if(!a.length)return"";
+  return `<div class="card notice"><h3>📌 ملاحظات مهمة</h3>`+a.map(([k,n])=>`<div class="nrow"><div style="flex:1"><div class="nt">${esc(n.t)}</div><div class="mut" style="font-size:12px">${tag(n.by)} ${fmt(n.d)}</div></div><button class="btn g s" onclick="delNotice('${k}')" aria-label="مسح">✕</button></div>`).join("")+`</div>`;
+}
+function lastReal(x){const e=vlog(x).find(v=>v.type==="visit"||v.type==="call");return e?e.d:""}
+function ago(d){const n=Math.round((new Date(ymd(new Date())+"T00:00")-new Date(d+"T00:00"))/864e5);return n<=0?"النهارده":n===1?"من يوم":n<=10?"من "+n+" أيام":"من "+n+" يوم"}
+function lastVis(x){const e=vlog(x).find(v=>v.type!=="noanswer");return e?e.d:""}
+function isVis(x){const last=sessions()[0],e=vlog(x).find(v=>v.type!=="noanswer");return !!e&&e.type!=="none"&&(!last||e.d>=last)}
+const PAL=["#e0782b","#0f9aa8","#7a4fd0","#8a9a1a","#c0392b","#3b6fb6","#a0527c","#5d7a3a"];
+const meOk=()=>!!S.me&&!!S.servants[S.me];
+function tag(by){const v=S.servants[by];return v?`<span class="by" style="background:${v.color}">${esc(v.name)}</span>`:""}
+function chooseMe(id){S.me=id;try{localStorage.setItem("sv",id)}catch(e){}render()}
+function newMe(){
+  const n=($("#sn").value||"").trim();if(!n)return;
+  const r=root.child("servants").push({name:n,color:PAL[Object.keys(S.servants).length%PAL.length]});
+  sv(r);chooseMe(r.key);
+}
+function pickMe(){
+  if(!S.loaded)return"";
+  if(meOk())return `<div class="mut" style="text-align:center;margin-bottom:8px">أنت: ${tag(S.me)} <button class="btn g s" onclick="S.me='';render()">غيّر</button></div>`;
+  return `<div class="card"><b>انت أنهي خادم؟</b><div class="mut">اختار اسمك عشان باقي الخدام يعرفوا مين افتقد مين. بيتحفظ على موبايلك بس.</div><div class="row" style="margin:8px 0">${Object.entries(S.servants).map(([id,v])=>`<button class="btn" style="background:${v.color}" onclick="chooseMe('${id}')">${esc(v.name)}</button>`).join("")}</div><div class="row"><input id="sn" placeholder="أنا جديد · اكتب اسمك" style="flex:1;width:auto"><button class="btn g" onclick="newMe()">إضافة</button></div></div>`;
+}
+function lastE(x){const e=vlog(x)[0],last=sessions()[0];return e&&(!last||e.d>=last)?e:null}
+function chip(x){const e=lastE(x);return e?VT[e.type]+" "+fmt(e.d):"افتقدته؟"}
+function needsList(){return Object.entries(S.people).filter(([id,x])=>stats(id).streak>=3&&!isVis(x))}
+
+function dots(id){return sessions().slice(0,6).reverse().map(d=>{const v=(S.att[d]||{})[id];return `<i class="dot ${v===true?"p":v===false?"a":""}" title="${fmt(d)}"></i>`}).join("")}
+function hist(id){return sessions().map(d=>{const v=(S.att[d]||{})[id];return `<span class="${v===true?"hp":"ha"}">${v===true?"✔":"✘"} ${fmt(d)}</span>`}).join("")||'<span class="mut" style="background:none;color:inherit">لسه مفيش سجل</span>'}
+function report(){
+  const att=S.att[S.date]||{},L=[];
+  const dn=new Date(S.date+"T00:00").toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const nums=a=>a.length?a.map(([,x],i)=>(i+1)+". "+x.name).join("\n"):"—";
+  L.push("📋 تقرير اجتماع الأحد","📅 "+dn,"");
+  let tp=0,ta=0;const AB={};
+  [["m","👨 الرجال"],["f","👩 السيدات"]].forEach(([g,t])=>{
+    const ps=peopleOf(g),P=ps.filter(([id])=>att[id]===true),A=ps.filter(([id])=>att[id]!==true),N=[];
+    tp+=P.length;ta+=A.length;
+    L.push("━━━━━━━━",t+" (حضر "+P.length+" من "+ps.length+")","","✅ الحاضرين:",nums(P));AB[g]=A;
+    if(N.length)L.push("","⚪ لسه ما اتسجلوش:",nums(N));
+    L.push("");
+  });
+  L.push("━━━━━━━━","الإجمالي: حضر "+tp+" · غاب "+ta,"","❌ اللي ما حضروش:","👨 الرجال:",nums(AB.m),"","👩 السيدات:",nums(AB.f),"");
+  const nl=needsList();
+  L.push("⚠️ محتاجين افتقاد (غابوا 3 أحاد ورا بعض):",nums(nl),"");
+  const V=Object.entries(S.people).map(([,x])=>({x,e:vlog(x).find(v=>v.type!=="noanswer"&&v.d>=S.date)})).filter(o=>o.e&&o.e.type!=="none");
+  L.push("🤝 اتفتقدوا:",V.length?V.map((o,i)=>(i+1)+". "+o.x.name+" ("+VT[o.e.type]+(S.servants[o.e.by]?" · "+S.servants[o.e.by].name:"")+")"+(o.e.note?" — "+o.e.note:"")).join("\n"):"—");
+  return L.join("\n");
+}
+function copyRep(){
+  const t=report();
+  const done=()=>{const b=$("#cp");if(b){b.textContent="✔ اتنسخ";setTimeout(()=>{if($("#cp"))$("#cp").textContent="نسخ"},1500)}};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>alert("انسخ النص يدوي"));
+  else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();done()}
+}
+function openRep(v){S.rep=v;render();if(v)setTimeout(()=>{const e=$("#rep");if(e)e.scrollIntoView({behavior:"smooth"})},50)}
+function cycle(id){mark(id,true)}
+const LEG='<div class="mut" style="font-size:12px;margin:2px 0 6px">الحضور: <b>ح</b> أخضر = حضر، <b>غ</b> أحمر = غائب · الافتقاد: <b>ف</b> أخضر = افتقدته، <b>لم</b> أحمر = لم يُفتقد · اضغط الاسم للتفاصيل</div><div class="hd"><span class="hn"></span><span class="hc">حضور</span><span class="hc">افتقاد</span><span class="hc hp2">اتصال</span></div>';
+function shift(n){const d=new Date(S.date+"T00:00");d.setDate(d.getDate()+n);S.date=ymd(d);render()}
+function mark(id,v){const cur=(S.att[S.date]||{})[id],d=S.date;sv(root.child("att/"+d+"/"+id).set(cur===v?null:v))}
+function markAll(){const u={};peopleOf(S.grp).forEach(([id])=>u[id]=true);sv(root.child("att/"+S.date).update(u))}
+function addPerson(){
+  const n=$("#pn").value.trim();if(!n)return;
+  const r=root.child("people").push({name:n,phone:ad($("#pp").value.trim()),address:$("#pd").value.trim(),notes:$("#pk").value.trim(),group:S.grp});sv(r);
+  $("#pn").value=$("#pp").value=$("#pd").value=$("#pk").value="";$("#pn").focus();
+}
+function delPerson(id){if(confirm("تمسح "+S.people[id].name+"؟")){sv(root.child("people/"+id).remove());Object.keys(S.att).forEach(d=>root.child("att/"+d+"/"+id).remove())}}
+function parseBulk(t){
+  const out=[];
+  t.split("\n").map(l=>ad(l).replace(/[\u200e\u200f\u202a-\u202e]/g,"").replace(/^\s*\d{1,3}\s*[.)\-–—]\s*(?=\D)/,"").trim()).filter(Boolean).forEach(l=>{
+    const m=l.match(/\+?\d[\d\s-]{6,}\d/),phone=m?m[0].replace(/[\s-]/g,""):"";
+    let name=(m?l.replace(m[0],""):l).replace(/[|,،:;\-–—\t]+/g," ").replace(/\s+/g," ").trim();
+    if(/^[\s.…_*•·]*$/.test(name))name="";
+    if(!name){if(phone&&out.length&&!out[out.length-1].phone)out[out.length-1].phone=phone;return}
+    out.push({name,phone});
+  });
+  return out;
+}
+function prevBulk(){
+  const L=parseBulk($("#bl").value),bad=L.filter(p=>p.phone&&!/^(\+?20|0)1\d{9}$/.test(p.phone)),nop=L.filter(p=>!p.phone);
+  $("#bc").innerHTML=L.length?`هيتضاف <b>${L.length}</b> اسم`+(nop.length?` · ${nop.length} بدون رقم`:"")+(bad.length?`<br>⚠️ رقم شكله غلط: ${bad.map(p=>esc(p.name)+" ("+esc(p.phone)+")").join("، ")}`:""):"";
+}
+function addBulk(){
+  parseBulk($("#bl").value).forEach(p=>sv(root.child("people").push({name:p.name,phone:p.phone,address:"",notes:"",group:S.grp})));
+  S.bulk=false;S.add=false;render();
+}
+function saveEdit(id){
+  const g=k=>($("#"+k+"_"+id).value||"").trim(),n=g("en");
+  if(!n){toast("اكتب الاسم",2000);return}
+  sv(root.child("people/"+id).update({name:n,phone:ad(g("ep")),address:g("ea"),notes:g("ek")}));
+  S.open["e_"+id]=false;render();
+}
+function logVisit(id,type){if(!meOk()){toast("اختار اسمك الأول (فوق)",2500);window.scrollTo(0,0);return}const n=($("#vn_"+id)||{}).value||"";const r=root.child("people/"+id+"/visits").push({d:ymd(new Date()),type,note:n.trim(),by:S.me});sv(r);S.open["v_"+id]=false;render()}
+function delVisit(id,k){sv(k==="legacy"?root.child("people/"+id).update({lastVisit:null,visitNote:null}):root.child("people/"+id+"/visits/"+k).remove())}
+const tog=k=>{S.open[k]=!S.open[k];render()};
+function filt(v){v=v.trim();document.querySelectorAll("[data-n]").forEach(e=>e.hidden=!!v&&!e.dataset.n.includes(v))}
+
+function render(){
+  const nl=needsList(),gl=peopleOf(S.grp),list=S.need?nl.slice().sort((a,b)=>a[1].name.localeCompare(b[1].name,"ar")):gl,att=S.att[S.date]||{};
+  let pc=0,ac=0;gl.forEach(([id])=>{if(att[id]===true)pc++;else ac++});
+  const dn=new Date(S.date+"T00:00").toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+  let h=pickMe()+noticesHtml()+`<div class="date"><button onclick="shift(-7)">‹ الأحد اللي فات</button><b>${dn}</b><button onclick="shift(7)">الأحد الجاي ›</button></div>
+  <div class="tiles">
+    <div class="tile" style="--c:var(--ok)"><b>${pc}</b><span>حاضر</span></div>
+    <div class="tile" style="--c:var(--no)"><b>${ac}</b><span>غائب</span></div>
+    <div class="tile ${S.need?"on":""}" style="--c:var(--gold);cursor:pointer" onclick="S.need=!S.need;render()"><b>${nl.length}</b><span>محتاج افتقاد</span></div>
+  </div>`;
+  h+=`<div class="seg"><button class="m ${S.grp==="m"?"on":""}" onclick="S.grp='m';render()">رجال (${peopleOf("m").length})</button><button class="f ${S.grp==="f"?"on":""}" onclick="S.grp='f';render()">سيدات (${peopleOf("f").length})</button></div>`;
+  h+=`<div class="card ${S.grp}"><div class="row" style="margin-bottom:6px"><input placeholder="🔍 دوّر على اسم" oninput="filt(this.value)" style="flex:1;width:auto"><button class="btn g s" onclick="markAll()">حضّر الكل</button></div>`;
+  const nlIds=new Set(nl.map(n=>n[0]));
+  h+=(S.need?`<div class="mut" style="margin:6px 0">المحتاجين افتقاد فقط (رجال وسيدات) <button class="btn g s" onclick="S.need=false;render()">عرض الكل</button></div>`:"")+LEG+list.map(([id,x])=>{
+    const st=stats(id),a=att[id],open=S.open[id];
+    const showV=a===false||nlIds.has(id);
+    const det=open?`<div class="det">
+      <div class="row">${x.phone?`<a class="ph" href="tel:${digits(x.phone)}">📞 اتصال</a><a class="l" href="https://wa.me/${waNum(x.phone)}" target="_blank" rel="noopener">💬 واتساب</a>`:`<span class="mut">مفيش رقم</span>`}</div>
+      ${x.address?`<a class="l" style="justify-self:start" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.address)}" target="_blank" rel="noopener">📍 ${esc(x.address)}</a>`:""}
+      ${x.notes?`<div class="mut">📝 ${esc(x.notes)}</div>`:""}
+      <div><b class="mut">الافتقاد</b><input id="vn_${id}" placeholder="ملاحظة (اختياري)" style="margin:4px 0"><div class="pa"><button class="V ${isVis(x)?"on":""}" onclick="logVisit('${id}','visit')">✔ افتقدته</button><button class="N ${!isVis(x)?"on":""}" onclick="logVisit('${id}','none')">✘ ما افتقدتوش</button></div></div>
+      <div>${vlog(x).map(v=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${VT[v.type]} ${fmt(v.d)}${tag(v.by)}${v.note?" — "+esc(v.note):""}</span><button class="btn g s" onclick="delVisit('${id}','${v.k}')">✕</button></div>`).join("")||'<div class="mut">لسه مفيش سجل افتقاد</div>'}</div>
+      <div class="mut">حضر ${st.p} · غاب ${st.a}</div><div class="hist">${hist(id)}</div>
+      <div class="row"><button class="btn g s" onclick="tog('e_${id}')">✏️ تعديل</button></div>
+      ${S.open["e_"+id]?`<div class="det" style="background:var(--card)"><b>تعديل بيانات ${esc(x.name)}</b><input id="en_${id}" value="${esc(x.name)}" placeholder="الاسم"><input id="ep_${id}" type="tel" value="${esc(x.phone)}" placeholder="رقم التليفون"><input id="ea_${id}" value="${esc(x.address)}" placeholder="العنوان"><input id="ek_${id}" value="${esc(x.notes)}" placeholder="ملاحظات"><div class="row"><button class="btn s" onclick="saveEdit('${id}')">💾 حفظ</button><button class="btn g s" onclick="tog('e_${id}')">إلغاء</button><button class="btn g s" style="margin-right:auto;color:var(--no)" onclick="delPerson('${id}')">🗑 حذف</button></div></div>`:""}
+    </div>`:"";
+    return `<div class="rw" data-n="${esc(x.name)}"><div class="rl"><div class="nm" onclick="tog('${id}')">${esc(x.name)}${S.need?`<span class="mut" style="font-weight:400"> · ${x.group==="m"?"رجال":"سيدات"}</span>`:""}${st.streak>=2?`<span class="badge">غاب ${st.streak}</span>`:""}<div class="mut" style="font-size:11px;font-weight:400">${lastReal(x)?"آخر افتقاد: "+fmt(lastReal(x))+" ("+ago(lastReal(x))+")":"لسه ما اتفتقدش"}</div></div><button class="dotb" onclick="cycle('${id}')" aria-label="حضور"><i class="dt lamp ${a===true?"p":"a"}">${a===true?"ح":"غ"}</i></button><button class="dotb" onclick="logVisit('${id}','${isVis(x)?"none":"visit"}')" aria-label="افتقاد"><i class="dt lamp ${isVis(x)?"p":"a"}">${isVis(x)?"ف":"لم"}</i></button>${x.phone?`<a class="callb" href="tel:${digits(x.phone)}" aria-label="اتصال">📞</a>`:`<span class="callb off">📞</span>`}</div>${det}</div>`}).join("")||`<div class="empty">لسه مفيش أسماء في المجموعة دي.<br>اضغط "إضافة" تحت.</div>`;
+  h+=`</div>`;
+  h+=`<div class="card"><b>📌 اكتب ملحوظة مهمة</b><div class="mut">هتظهر في أول الصفحة لكل الخدام</div><div class="frm"><textarea id="nt" rows="2" placeholder="مثلاً: مينا جرجس تعبان محتاج زيارة"></textarea><button class="btn" onclick="addNotice()">نشر الملحوظة</button></div></div>`;
+  h+=`<div class="card ${S.grp}">${!S.add?`<button class="btn" style="width:100%" onclick="S.add=true;render()">＋ إضافة ${S.grp==="m"?"رجل":"سيدة"}</button>`:S.bulk?`<b>لصق قايمة ${S.grp==="m"?"رجال":"سيدات"}</b><div class="mut">كل اسم في سطر، والرقم بعده لو موجود</div><div class="frm"><textarea id="bl" rows="6" placeholder="مينا جرجس 01012345678&#10;بيشوي سمير 01234567890" oninput="prevBulk()"></textarea><div id="bc" class="mut"></div><div class="row"><button class="btn" onclick="addBulk()">إضافة الكل</button><button class="btn g" onclick="S.bulk=false;render()">رجوع</button></div></div>`:`<b>إضافة ${S.grp==="m"?"رجل":"سيدة"}</b><div class="frm"><input id="pn" placeholder="الاسم"><input id="pp" type="tel" placeholder="رقم التليفون"><input id="pd" placeholder="العنوان"><input id="pk" placeholder="ملاحظات (اختياري)"><div class="row"><button class="btn" onclick="addPerson()">إضافة</button><button class="btn g" onclick="S.bulk=true;render()">📋 لصق قايمة</button><button class="btn g" onclick="S.add=false;render()">إغلاق</button></div></div>`}</div>`;
+  h+=`<div class="card" id="rep">${S.rep?`<div class="row"><b style="flex:1">التقرير · ${fmt(S.date)}</b><button class="btn g s" onclick="openRep(false)">إغلاق</button></div><div class="rep">${esc(report())}</div><div class="row"><button class="btn" id="cp" onclick="copyRep()">نسخ</button><a class="l" href="https://wa.me/?text=${encodeURIComponent(report())}" target="_blank" rel="noopener">💬 إرسال بالواتساب</a></div>`:`<button class="btn" style="width:100%;background:var(--ink);color:#fff" onclick="openRep(true)">📋 عمل تقرير ${fmt(S.date)}</button>`}</div>`;
+  if(S.error)h+=`<div class="err">${esc(S.error)}</div>`;
+  $("#app").innerHTML=h;
+}
+root.on("value",snap=>{
+  const d=snap.val()||{};
+  S.people=d.people||{};S.att=d.att||{};S.servants=d.servants||{};S.notices=d.notices||{};S.error="";S.loaded=true;
+  safeRender();
+},()=>{S.error="مفيش صلاحية لقراءة البيانات. اتأكد من قواعد Firebase.";render()});
+firebase.database().ref(".info/connected").on("value",c=>{$("#net").hidden=!!c.val()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
