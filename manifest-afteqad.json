@@ -1,0 +1,32 @@
+{
+  "name": "افتقاد اجتماع الأحد",
+  "short_name": "الافتقاد",
+  "description": "متابعة حضور وافتقاد اجتماع الأحد - للخدام",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "afteqad.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d4595",
+  "theme_color": "#1b2a6b",
+  "icons": [
+    {
+      "src": "icon-afteqad-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-afteqad-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-afteqad-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
